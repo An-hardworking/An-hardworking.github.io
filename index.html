@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Phan Portfolio</title>
+<meta name="description" content="Portfolio of Thi An Nguyen Phan: Human Factors, Data Analysis, AI Adoption.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* VOICE: professional, calm, editorial (a studio portfolio)
+   IDEA: An's moodboard: burgundy, dusty blue, warm stone, navy; home is a 16:9 poster; the journey is a sea route between card islands with a sailing boat
+   PICTURE: portrait rising out of an orbit ring before a stone-and-blue moon; island cards on a calm sea, a detail panel that slides in beside the map
+   COLOUR and TYPE: off-white, navy ink, burgundy accent, dusty blue, stone; Playfair Display + Source Sans 3
+   LAYOUT: home = three columns in a scaling 16:9 frame; inner pages = header, editorial title, content, navy footer */
+:root{color-scheme:light;
+ --bg:#F4F2EF;--ink:#1F2F4C;--soft:#56607A;--wine:#5E1B2C;--wine2:#EADDE0;--blue:#7B9AB9;--blue2:#DDE6EF;--blue3:#C9D7E5;
+ --stone:#D8D0CA;--stone2:#EAE5E0;--card:#FBFAF8;--line:#DEDAD4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance;margin:0}
+em{font-style:italic}
+p,li{text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--wine);outline-offset:3px;border-radius:6px}
+.page{display:none}.page.on{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.label{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--wine);margin:0 0 14px}
+.label::before{content:"";width:28px;height:1.5px;background:currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ HOME: a 16:9 poster ============ -->
+<style>
+.frame{container-type:inline-size;overflow:hidden;position:relative;min-height:100svh;display:grid;align-items:center;
+ background:radial-gradient(circle at 90% 8%,var(--wine2) 0,transparent 28%),radial-gradient(circle at 6% 94%,var(--blue2) 0,transparent 36%),radial-gradient(circle at 50% 55%,var(--stone2) 0,transparent 45%),var(--bg)}
+.home{position:relative;min-height:min(56.25cqw,900px);width:100%;max-width:1600px;margin:0 auto;display:grid;gap:1.4cqw 2.4cqw;padding:3cqw 3.2cqw 0;
+ grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.82fr);grid-template-rows:auto 1fr auto;
+ grid-template-areas:"text stage spec" "text stage nav" "text stage contact"}
+.sparkles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.spec{grid-area:spec;list-style:none;margin:0;padding:0;position:relative;display:flex;flex-direction:column;align-items:flex-end;align-self:end}
+.spec li{display:flex;align-items:baseline;gap:.5em;font:italic 500 clamp(22px,2.35cqw,40px)/1.14 "Playfair Display",Georgia,serif;margin-right:1.3em}
+.spec li:nth-child(2){margin-right:.65em;color:var(--wine)}
+.spec li:nth-child(3){margin-right:0;color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+.spec small{font:700 clamp(12px,.9cqw,15px) "Source Sans 3",sans-serif;color:var(--blue);-webkit-text-stroke:0;font-style:normal}
+.welcome{text-align:center;padding-inline:.14em;margin:0 0 -.25em;position:relative;z-index:1;font-style:italic;font-size:clamp(46px,6.6cqw,112px);letter-spacing:-.01em;position:relative;
+ background:linear-gradient(100deg,var(--ink) 35%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.intro{grid-area:text;align-self:center;background:rgba(251,250,248,.85);backdrop-filter:blur(6px);border-radius:clamp(16px,1.6cqw,26px);padding:clamp(18px,1.8cqw,30px);box-shadow:0 14px 40px -26px rgba(31,47,76,.55);border:1px solid #fff;position:relative}
+.intro h2{font-size:clamp(21px,1.75cqw,28px);font-style:italic;margin-bottom:.5em}
+.intro p{margin:0 0 .7em;font-size:clamp(13.5px,1.02cqw,16.5px);line-height:1.5;color:var(--soft)}
+.intro b{color:var(--ink)}
+.facts{border-top:1px solid var(--line);margin-top:.9em;padding-top:.8em;display:grid;gap:.5em;font-size:clamp(13.5px,1.02cqw,16px)}
+.facts span{display:block;font-size:.85em;font-weight:700;color:var(--wine)}
+.stage{grid-area:stage;align-self:end;position:relative;width:100%;justify-self:center;max-width:720px}
+.stage svg{display:block;width:100%;height:auto;overflow:visible}
+.nav{grid-area:nav;display:flex;flex-direction:column;align-items:flex-end;gap:clamp(8px,.8cqw,13px);align-self:start;position:relative}
+.nav a{display:block;width:min(100%,17cqw);min-width:180px;padding:clamp(8px,.75cqw,13px) clamp(14px,1.3cqw,22px);border:1.5px solid var(--ink);border-radius:999px;
+ font:italic 500 clamp(17px,1.5cqw,24px) "Playfair Display",Georgia,serif;text-decoration:none;background:rgba(255,255,255,.6);box-shadow:3px 4px 0 var(--stone);transition:transform .15s,box-shadow .15s,background .15s}
+.nav a:hover{transform:translate(-2px,-2px);box-shadow:5px 6px 0 var(--blue);background:#fff}
+.nav a.fut{background:var(--wine);color:#fff;border-color:var(--wine);box-shadow:3px 4px 0 var(--wine2)}
+.nav a.fut:hover{background:#4A1522;box-shadow:5px 6px 0 var(--blue)}
+.nav a.more{background:var(--ink);color:#fff;border-color:var(--ink);display:flex;justify-content:space-between;align-items:center;margin-top:.3em;box-shadow:3px 4px 0 var(--wine)}
+.contact{grid-area:contact;justify-self:end;width:min(100%,25cqw);min-width:250px;padding-bottom:2.2cqw;position:relative}
+.contact h2{font-size:clamp(21px,1.75cqw,28px);font-style:italic;margin-bottom:.45em}
+.mailrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mail{font-weight:600;font-size:16px;color:var(--ink);text-decoration:none;overflow-wrap:anywhere;border-bottom:1.5px solid var(--blue);line-height:1.3}
+.mail:hover{color:var(--wine);border-color:var(--wine)}
+.copy{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1.5px solid var(--ink);background:rgba(255,255,255,.7);color:var(--ink);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.copy svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.copy:hover{background:var(--blue2)}
+.copy.done,.copy.done:hover{background:var(--wine);border-color:var(--wine);color:#fff}
+.clinks{display:flex;flex-wrap:wrap;gap:4px 16px;font-weight:600;font-size:15px}
+.clinks a{display:inline-flex;align-items:center;gap:7px;min-height:44px;text-decoration:none}
+.clinks a:hover{color:var(--wine)}
+.clinks svg{width:19px;height:19px;fill:currentColor}
+.status{min-height:20px;font-size:13.5px;font-weight:700;color:var(--wine);margin-top:2px}
+@container (max-width:720px){
+ .home{min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"stage" "spec" "text" "nav" "contact";padding:28px 18px 24px;gap:18px}
+ .welcome{font-size:58px;margin-bottom:-.1em}.spec{align-items:flex-start;align-self:auto}.spec li{font-size:30px;margin-right:0}.spec li:nth-child(2){margin-left:.9em}.spec li:nth-child(3){margin-left:1.8em}.stage{max-width:460px}
+ .nav{align-items:stretch}.nav a{width:100%}.contact{justify-self:stretch;width:100%;min-width:0}
+ .intro p,.facts{font-size:16px}}
+</style>
+<section class="page" data-page="home" aria-label="Home">
+ <div class="frame">
+  <div class="home">
+   <svg class="sparkles" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="var(--blue)" opacity=".6"><path class="spk" d="M1180 300l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/><path class="spk" d="M640 120l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/><path class="spk" d="M560 800l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g>
+    <g fill="var(--wine)" opacity=".45"><path class="spk" d="M1060 90l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path class="spk" d="M470 330l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></g>
+    <g fill="none" stroke="var(--ink)" stroke-width="1" opacity=".18"><circle cx="1480" cy="760" r="150"/><circle cx="1480" cy="760" r="190"/><circle cx="90" cy="140" r="70"/></g>
+   </svg>
+   <ol class="spec">
+    <li><small>01</small>Human Factors</li>
+    <li><small>02</small>Data Analysis</li>
+    <li><small>03</small>AI Adoption</li>
+   </ol>
+   <div class="intro">
+    <h2>Hi, I'm An.</h2>
+    <p>Welcome to my portfolio, and thanks for taking the time to get to know me a little better.</p>
+    <p>My path runs from psychology to user research, to data, and now to AI. Each step came from a question the previous one couldn't answer. Along the way I've grown diligent, proactive and responsible in how I work.</p>
+    <p>As an international graduate in Germany, I grew up professionally mostly in the German automotive industry, and I'd love to keep growing with it as it changes. That said, I'm open to other fields too.</p>
+    <p>I'm now looking for opportunities in <b>data analysis</b> and <b>AI solutions consulting</b>.</p>
+    <div class="facts">
+     <div><span>Latest study</span>M.Sc. Human Factors, TU Berlin</div>
+     <div><span>Latest position</span>Intern, Competitor Analysis, Volkswagen AG</div>
+    </div>
+   </div>
+   <div class="stage">
+    <h1 class="welcome">Welcome</h1>
+    <svg viewBox="0 100 600 600" role="img" aria-label="Portrait of Thi An Nguyen Phan">
+     <defs>
+      <path id="arc" d="M92 300 A218 190 0 0 1 508 300"/>
+      <radialGradient id="moon" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="var(--stone2)"/><stop offset="1" stop-color="var(--blue3)"/></radialGradient>
+      <linearGradient id="ring" x1="0" x2="1"><stop offset="0" stop-color="var(--ink)"/><stop offset=".55" stop-color="var(--blue)"/><stop offset="1" stop-color="var(--wine)"/></linearGradient>
+      <clipPath id="above" clipPathUnits="userSpaceOnUse">
+       <rect x="-300" y="-300" width="1200" height="845" transform="rotate(-13 300 545)"/>
+       <ellipse cx="300" cy="545" rx="282" ry="78" transform="rotate(-13 300 545)"/>
+      </clipPath>
+      <clipPath id="lower" clipPathUnits="userSpaceOnUse"><rect x="-300" y="545" width="1200" height="300" transform="rotate(-13 300 545)"/></clipPath>
+     </defs>
+     <circle cx="300" cy="430" r="200" fill="url(#moon)"/>
+     <circle cx="300" cy="430" r="226" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 9" opacity=".4"/>
+     <g transform="rotate(-13 300 545)"><ellipse class="orbit" cx="300" cy="545" rx="282" ry="78" pathLength="1" fill="none" stroke="url(#ring)" stroke-width="3"/></g>
+     <g transform="rotate(-13 300 545)"><circle class="sat sat-back" cx="300" cy="623" r="7" fill="var(--wine)" style="opacity:0"/></g>
+     <g clip-path="url(#above)"><image class="me" href="portrait.webp" x="72" y="208" width="456" height="572" preserveAspectRatio="xMidYMax meet"/></g>
+     <g transform="rotate(-13 300 545)"><ellipse class="orbit" cx="300" cy="545" rx="282" ry="78" pathLength="1" fill="none" stroke="url(#ring)" stroke-width="3" clip-path="url(#lower)"/>
+      <ellipse cx="300" cy="545" rx="296" ry="88" fill="none" stroke="var(--ink)" stroke-width="1" opacity=".3"/></g>
+     <g transform="rotate(-13 300 545)"><circle class="sat sat-front" cx="300" cy="623" r="7" fill="var(--wine)"/></g>
+     <text class="name" font-family="Playfair Display, Georgia, serif" font-size="36" font-weight="500" letter-spacing="3" fill="var(--ink)"><textPath href="#arc" startOffset="50%" text-anchor="middle">Thi An Nguyen Phan</textPath></text>
+    </svg>
+   </div>
+   <nav class="nav" aria-label="Pages">
+    <a href="#study">Study</a><a href="#work">Work</a><a href="#projects">Projects</a><a class="fut" href="#future">Future plans</a>
+    <a class="more" href="#about">More about me <span aria-hidden="true">→</span></a>
+   </nav>
+   <div class="contact" data-contact></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ SHARED SHELL ============ -->
+<style>
+.top{position:sticky;top:0;z-index:5;background:rgba(244,242,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px;font:500 20px "Playfair Display",Georgia,serif}
+.brand b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;font:italic 500 16px "Playfair Display",serif}
+.links{display:flex;flex-wrap:wrap;gap:2px}
+.links a{text-decoration:none;font-weight:600;font-size:15.5px;padding:10px 10px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+.links a:hover{background:var(--stone2)}
+.links a[aria-current=page]{background:var(--ink);color:#fff}
+.links a[href="#about"]{background:var(--wine);color:#fff;padding-inline:16px;margin-inline:4px}
+.links a[href="#about"]:hover{background:#7A2A3E}
+.links a[href="#about"][aria-current=page]{background:var(--wine);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--wine)}
+.inner{padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(40px,6vw,88px)}
+.inner h1{font-size:clamp(40px,5.6vw,70px);margin-bottom:16px}
+.inner h1 em{color:var(--blue)}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--soft);max-width:38em;margin:0}
+.soon{margin-top:40px;border-radius:24px;padding:clamp(28px,4vw,52px);display:grid;gap:10px;justify-items:start;background:linear-gradient(120deg,var(--stone2),var(--blue2));border:1px solid #fff}
+.soon b{font:italic 500 clamp(30px,4vw,46px) "Playfair Display",Georgia,serif;color:var(--wine)}
+.soon a{font-weight:700}
+footer{background:var(--ink);color:#EEF1F6;padding:clamp(36px,4.5vw,64px) 0}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+footer .contact{grid-area:auto;width:100%;min-width:0;justify-self:stretch;padding:0}
+footer .copy{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+footer .copy:hover{background:rgba(255,255,255,.1)}
+footer .mail{color:#fff;border-color:var(--blue)}footer .mail:hover{color:var(--blue2);border-color:var(--blue2)}footer .status{color:var(--wine2)}
+footer .clinks a:hover{color:var(--blue2)}
+.fnote h2{font-size:clamp(28px,3vw,40px)}.fnote h2 em{color:var(--blue)}.fnote p{margin:8px 0 0;opacity:.75;font-size:15px}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<header class="top" id="top" hidden>
+ <div class="wrap">
+  <a class="brand" href="#home"><b>AP</b>An Phan</a>
+  <nav class="links" aria-label="Main"><a href="#home">Home</a><a href="#about">More about me</a><a href="#study">Study</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#future">Future plans</a></nav>
+ </div>
+</header>
+
+<!-- ============ MORE ABOUT ME: MAP + DETAIL PANEL ============ -->
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) 0fr;gap:0;margin-top:clamp(28px,4vw,48px);transition:grid-template-columns .55s cubic-bezier(.2,.7,.2,1),gap .55s}
+.split.open{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2vw,28px)}
+.mapcol{padding-left:max(0px,calc((100% - 680px)/2));padding-right:max(0px,calc((100% - 680px)/2));transition:padding .55s cubic-bezier(.2,.7,.2,1)}
+.split.open .mapcol{padding-left:0;padding-right:0}
+.sea{border-radius:32px;padding:clamp(22px,3vw,44px) clamp(14px,2.4vw,36px);position:relative;overflow:hidden;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 20q15-10 30 0t30 0 30 0 30 0' fill='none' stroke='%23ffffff' stroke-opacity='.5' stroke-width='1.3'/%3E%3C/svg%3E") 0 0/120px 40px,linear-gradient(175deg,var(--blue2),var(--blue3))}
+.map{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 14px;align-items:start}
+.route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.boat{position:absolute;left:0;top:0;width:42px;height:32px;z-index:1;pointer-events:none;offset-rotate:0deg;offset-distance:0%}
+.isl,.why,.lone{position:relative;z-index:2}
+.isl{background:var(--card);border-radius:26px;padding:18px 20px 16px;box-shadow:0 0 0 9px rgba(255,255,255,.5),0 16px 30px -22px rgba(31,47,76,.65);border:1.5px solid transparent;transition:transform .2s,border-color .2s,box-shadow .2s}
+.isl:hover{transform:translateY(-3px)}
+.isl.sel{border-color:var(--wine);box-shadow:0 0 0 9px rgba(234,221,224,.85),0 16px 30px -22px rgba(31,47,76,.65)}
+.isl .no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px;margin-bottom:6px}
+.isl h3{font-size:clamp(22px,2vw,27px)}
+.isl .meta{font-size:13.5px;font-weight:700;color:var(--wine);margin:3px 0 4px}
+.isl .tz{margin:0;font-size:15px;color:var(--soft)}
+.det{margin-top:10px;display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;font:700 14.5px "Source Sans 3",sans-serif;color:var(--ink);cursor:pointer;min-height:32px}
+.det::after{content:"";position:absolute;inset:0;border-radius:26px}
+.det:focus-visible{outline:none}.isl:has(.det:focus-visible){outline:3px solid var(--wine);outline-offset:12px}
+.isl.sel .det{color:var(--wine)}
+.raise{position:relative;z-index:3}
+.lobes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.lobes span{font:italic 500 15px "Playfair Display",Georgia,serif;background:var(--stone2);padding:4px 12px;border-radius:999px}
+.map{row-gap:0}
+.i1{grid-column:1/5;grid-row:1}.i2{grid-column:3/7;grid-row:3}.i3{grid-column:1/6;grid-row:5}.i4{grid-column:2/7;grid-row:7}
+.why{grid-column:1/7;min-height:170px;display:flex;align-items:flex-start;padding:30px 0 0}
+.w1{grid-row:2}.w2{grid-row:4;justify-content:flex-end}.w3{grid-row:6}
+.endsea{grid-column:1/7;grid-row:8;height:130px;position:relative}
+.tbc{position:absolute;left:12%;top:58px;margin:0;font:italic 400 20px "Playfair Display",Georgia,serif;color:var(--ink);opacity:.75}
+.egg{position:absolute;bottom:14px;width:76px;height:48px;padding:0;border:0;background:none;cursor:pointer;border-radius:12px;z-index:2}
+.egg svg{width:100%;height:100%;display:block;overflow:visible}
+.egg:hover svg,.egg:focus-visible svg{transform:scale(1.15)}.egg svg{transition:transform .25s}
+.egg.found svg .bd{fill:var(--wine)}
+.w1 .egg{right:5%}.w3 .egg{left:56%;bottom:34px}.w2 .egg{left:5%}
+.whyb{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px dashed var(--ink);background:rgba(255,255,255,.75);color:var(--ink);font:600 14.5px "Source Sans 3",sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
+.whyb b{color:var(--wine)}
+.whyb.sel,.whyb:hover{background:var(--wine);border-color:var(--wine);border-style:solid;color:#fff}.whyb.sel b,.whyb:hover b{color:#fff}
+.whyb.mini{min-height:36px;padding:5px 12px;font-size:13.5px}
+.here{position:absolute;top:-13px;right:18px;display:flex;align-items:center;gap:7px;background:var(--wine);color:#fff;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
+.here i{width:8px;height:8px;border-radius:50%;background:#fff}
+.hob li.hide{list-style:none;margin-left:-18px;font-style:italic;opacity:.7}
+.hob li .new{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:700;color:#fff;background:var(--wine);padding:1px 8px;border-radius:999px;vertical-align:2px}
+.maphint{font-size:14px;color:var(--soft);margin:12px 4px 0}
+/* panel */
+.panel{min-width:0;overflow:clip;opacity:0;transition:opacity .35s .15s}
+.split.open .panel{opacity:1}
+.pin{position:sticky;top:84px;max-height:calc(100vh - 104px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:0 20px 50px -36px rgba(31,47,76,.7)}
+.phead{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;background:var(--card);border-bottom:1px solid var(--line)}
+.pnav{display:flex;gap:6px}
+.icon{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;cursor:pointer;display:grid;place-items:center}
+.icon:hover{background:var(--stone2)}.icon:disabled{opacity:.35;cursor:default}
+.pbody{padding:clamp(22px,2.6vw,36px)}
+.pbody .k{font-size:14px;font-weight:700;color:var(--wine);margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.pbody .k::before{content:"";width:24px;height:1.5px;background:currentColor}
+.pbody h2{font-size:clamp(32px,3.2vw,44px);margin-bottom:6px}
+.pbody h2 em{color:var(--blue)}
+.pbody .pm{font-weight:700;color:var(--soft);margin:0 0 20px}
+.pbody h4{margin:22px 0 8px;font:italic 500 20px "Playfair Display",Georgia,serif}
+.pbody ul{margin:0;padding-left:18px;color:var(--soft)}
+.pbody li{margin:5px 0}
+.pbody li b{color:var(--ink);font-weight:600}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.duo>div{background:var(--stone2);border-radius:16px;padding:14px 16px}
+.duo h4{margin-top:0}
+.q{margin:18px 0 0;padding:18px 20px;border-radius:18px;background:var(--ink);color:#EEF1F6}
+.q small{display:block;font-weight:700;font-size:13px;color:var(--blue2);opacity:.85;margin-bottom:6px}
+.q blockquote{margin:0;font:400 17.5px/1.55 "Playfair Display",Georgia,serif}
+.pacts{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:24px}
+.scrim{display:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:600 15px "Source Sans 3",sans-serif;border:1.5px solid var(--ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--wine);border-color:var(--wine);color:#fff}
+.panel{visibility:hidden;transition:opacity .35s .15s,visibility 0s .6s}
+.split.open .panel{visibility:visible;transition:opacity .35s .15s,visibility 0s}
+@media(max-width:900px){
+ .split,.split.open{grid-template-columns:minmax(0,1fr);gap:0}
+ .mapcol{padding:0!important}
+ .panel{position:fixed;left:0;right:0;bottom:0;z-index:20;opacity:1;transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s;overflow:visible}
+ .split.open .panel{transform:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}
+ .pin{position:static;max-height:86svh;border-radius:26px 26px 0 0}
+ .scrim{display:block;position:fixed;inset:0;z-index:19;background:rgba(31,47,76,.35);opacity:0;pointer-events:none;transition:opacity .3s}
+ .split.open .scrim{opacity:1;pointer-events:auto}}
+@media(max-width:560px){.map{column-gap:8px}.i1,.i3{grid-column:1/6}.i2,.i4{grid-column:2/7}.why{min-height:150px;padding-top:24px}.whyb{max-width:72%;text-align:left}.egg{width:64px;height:40px}.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="page" data-page="about" aria-labelledby="about-h">
+ <div class="wrap inner">
+  <p class="label">My journey</p>
+  <h1 id="about-h">More about <em>me</em></h1>
+  <p class="lead">My path as a sea route between islands. Each island is a chapter, each crossing a decision. Select an island or a <b>Why?</b> to read the full story beside the map.</p>
+  <div class="split" id="split">
+   <div class="mapcol">
+    <div class="sea">
+     <div class="map" id="map">
+      <svg class="route" id="route" aria-hidden="true"></svg>
+      <svg class="boat" id="boat" viewBox="0 0 42 32" aria-hidden="true"><path d="M21 2v19" stroke="var(--ink)" stroke-width="2"/><path d="M22 3l13 16H22z" fill="#fff"/><path d="M20 7L9 19h11z" fill="var(--wine2)"/><path d="M4 22h34l-5 8H9z" fill="var(--ink)"/></svg>
+      <article class="isl i1" data-i="0" data-lane="right"><span class="no">1</span><h3>Background</h3><p class="meta">Hanoi &amp; Kassel · 2018–2019</p><p class="tz">High school, two internships, Studienkolleg</p><button class="det" aria-controls="panel">Details →</button></article>
+      <div class="why w1"><button class="whyb" data-d="0"><b>Why?</b> Psychology, and Germany</button><button class="egg" data-h="0" aria-label="Something is swimming here"><svg viewBox="0 0 80 48" aria-hidden="true"><g class="bd" fill="var(--ink)" opacity=".6"><path d="M8 24c9-10 24-10 32 0-8 10-23 10-32 0z"/><path d="M40 24l10-8v16z"/><path d="M44 10c5-5 13-5 17 0-4 5-12 5-17 0z"/><path d="M61 10l6-4v8z"/><path d="M46 38c5-5 13-5 17 0-4 5-12 5-17 0z"/><path d="M63 38l6-4v8z"/></g><circle cx="16" cy="22" r="2" fill="#fff"/></svg></button></div>
+      <article class="isl i2" data-i="1" data-lane="left"><span class="no">2</span><h3>Psychology</h3><p class="meta">Hamburg · 2019–2022</p><p class="tz">B.Sc. Psychology, University of Hamburg</p><button class="det" aria-controls="panel">Details →</button></article>
+      <div class="why w2"><button class="whyb" data-d="1"><b>Why?</b> Human Factors</button><button class="egg" data-h="1" aria-label="Something is swimming here"><svg viewBox="0 0 96 52" aria-hidden="true"><path d="M26 12c0-5-4-8-7-9M26 12c0-5 4-8 7-9M26 12V2" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/><path class="bd" d="M6 32c0-12 14-19 32-19 17 0 29 7 36 15l12-9-2 13 7 9-13-3c-8 9-21 13-38 13C18 51 6 44 6 32z" fill="var(--ink)" opacity=".6"/><circle cx="20" cy="30" r="2.2" fill="#fff"/><path d="M12 38q14 6 30 2" stroke="#fff" stroke-width="1.5" fill="none" opacity=".6"/></svg></button></div>
+      <article class="isl i3" data-i="2" data-lane="right"><span class="no">3</span><h3>UX &amp; Data</h3><p class="meta">Berlin · 2022–2026</p><p class="tz">M.Sc. Human Factors, TU Berlin</p>
+       <div class="lobes"><span>Qualitative</span><button class="whyb mini raise" data-d="2"><b>Why?</b> to data</button><span>Quantitative</span></div>
+       <button class="det" aria-controls="panel">Details →</button></article>
+      <div class="why w3"><button class="whyb" data-d="3"><b>Why?</b> AI</button><button class="egg" data-h="2" aria-label="Something is swimming here"><svg viewBox="0 0 80 48" aria-hidden="true"><path class="bd" d="M24 36c6-12 12-26 30-32-5 12-5 22 2 32z" fill="var(--ink)" opacity=".65"/><path d="M2 37q9-7 18 0t18 0 18 0 18 0" stroke="var(--ink)" stroke-width="2" fill="none" opacity=".45" stroke-linecap="round"/></svg></button></div>
+      <article class="isl i4" data-i="3" data-lane="left"><span class="here"><i></i>You are here</span><span class="no">4</span><h3>AI</h3><p class="meta">Wolfsburg · since Oct 2026</p><p class="tz">Intern Competitor Analysis, Volkswagen AG</p><button class="det" aria-controls="panel">Details →</button></article>
+      <div class="endsea"><p class="tbc" id="tbc">To be continued…</p></div>
+     </div>
+    </div>
+    <p class="maphint">Scroll to sail the route. Three of my hobbies are hiding in the sea.</p>
+   </div>
+   <aside class="panel" id="panel" aria-label="Details" aria-hidden="true">
+    <div class="pin">
+     <div class="phead"><div class="pnav"><button class="icon" id="prev" aria-label="Previous">←</button><button class="icon" id="next" aria-label="Next">→</button></div><button class="icon" id="close" aria-label="Close details">×</button></div>
+     <div class="pbody" id="pbody" tabindex="-1"></div>
+    </div>
+   </aside>
+   <div class="scrim" id="scrim"></div>
+  </div>
+  <section class="skills" aria-labelledby="skills-h"><style>
+.skills{margin-top:clamp(28px,4vw,44px);background:linear-gradient(125deg,var(--stone2),var(--blue2));border:1px solid #fff;border-radius:24px;padding:clamp(20px,2.8vw,36px)}
+.skills h2{font-size:clamp(24px,2.4vw,32px);margin-bottom:4px}.skills h2 em{color:var(--wine)}
+.skills .sk-note{margin:0 0 18px;color:var(--soft);font-size:15px}
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.sk{background:rgba(255,255,255,.78);border-radius:18px;padding:16px 18px}
+.sk h3{font:italic 500 20px "Playfair Display",Georgia,serif;margin:0 0 10px}
+.sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sk li{font-size:14.5px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.sk li.key{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sk p{margin:10px 0 0;font-size:13.5px;color:var(--soft)}
+.sk p b{color:var(--wine);font-weight:700}
+</style>
+<h2 id="skills-h">Skill <em>set</em></h2>
+<p class="sk-note">Tools and methods from my work and projects. Each card says where I used them.</p>
+<div class="sk-grid">
+<div class="sk"><h3>AI &amp; automation</h3><ul><li class="key">AI agents</li><li>Agent-based data pipelines</li><li>Power Automate</li><li>Copilot Studio</li><li>GitHub Copilot</li></ul><p><b>Used at</b> Volkswagen AG</p></div>
+<div class="sk"><h3>BI &amp; reporting</h3><ul><li class="key">Power BI</li><li>Power Query</li><li>DAX</li><li>Star-schema data models</li><li>RFM segmentation</li></ul><p><b>Used at</b> Joyson Safety Systems · Olist project</p></div>
+<div class="sk"><h3>Data analysis &amp; ML</h3><ul><li class="key">Python</li><li>pandas</li><li>NumPy</li><li>matplotlib</li><li>seaborn</li><li>plotly</li><li>scikit-learn</li><li>R</li><li>SQL</li><li>Excel VBA</li></ul><p><b>Used at</b> Joyson Safety Systems · Teddy World · ML project</p></div>
+<div class="sk"><h3>UX &amp; user research</h3><ul><li class="key">Figma</li><li>User interviews</li><li>Co-creation workshops</li><li>Heuristic evaluation</li><li>Personas</li><li>Cognitive walkthroughs</li><li>Card sorting</li></ul><p><b>Used at</b> YOUSE GmbH · ProKI evaluation</p></div>
+<div class="sk"><h3>Research methods</h3><ul><li class="key">Experimental studies</li><li>Validation studies</li><li>Psychological test procedures</li></ul><p><b>Used at</b> Master's thesis · Joyson Safety Systems</p></div>
+</div></section>
+ </div>
+</section>
+
+<!-- ============ PLACEHOLDER PAGES ============ -->
+<style>
+.tl{list-style:none;margin:clamp(32px,4vw,52px) 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:186px;top:10px;bottom:10px;border-left:1.5px dashed var(--blue)}
+.ent{display:grid;grid-template-columns:160px minmax(0,1fr);gap:52px;padding-bottom:22px;position:relative}
+.ent::before{content:"";position:absolute;left:180px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2.5px solid var(--ink)}
+.ent:first-child::before{background:var(--wine);border-color:var(--wine)}
+.when{text-align:right;font-weight:700;font-size:15px;color:var(--wine);padding-top:16px;line-height:1.4}
+.nowtag{display:block;width:max-content;margin:6px 0 0 auto;font-size:12.5px;color:#fff;background:var(--wine);padding:1px 10px;border-radius:999px}
+.ecard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.2vw,28px) clamp(20px,2.4vw,32px);transition:border-color .2s,box-shadow .2s}
+.ecard:hover{border-color:var(--blue);box-shadow:0 16px 36px -30px rgba(31,47,76,.7)}
+.org{font-size:14.5px;font-weight:700;color:var(--soft);margin:0 0 6px}
+.org:empty{display:none}
+.ecard h2{font-size:clamp(23px,2.2vw,30px)}
+.ecard ul{list-style:disc;margin:12px 0 0;padding-left:18px;color:var(--soft);font-size:16.5px}
+.ecard li{margin:4px 0}
+.elinks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.isle-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:14.5px;color:var(--ink);text-decoration:none}
+.isle-link:hover{color:var(--wine)}
+.anc{width:17px;height:17px;color:var(--blue)}
+.tba{display:inline-block;font-style:italic;font-weight:600;color:var(--wine);background:var(--wine2);padding:1px 10px;border-radius:999px;font-size:.92em;white-space:nowrap}
+.tags{margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--ink);color:#fff}
+.tag.uni{background:var(--blue)}
+.plinks{margin:12px 0 0;font-weight:600;font-size:15px}.plinks a{color:var(--ink)}
+.cs{margin-top:14px}
+.cs summary{cursor:pointer;font-weight:700;color:var(--wine);min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.cs summary::-webkit-details-marker{display:none}
+.cs summary::before{content:"+";display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--wine);font-size:17px}
+.cs[open] summary::before{content:"–"}
+.langs{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.langs li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px;min-width:130px}
+.langs b{display:block;font:500 19px "Playfair Display",Georgia,serif}
+.langs span{font-size:14px;color:var(--wine);font-weight:700}
+.langs-h{margin:28px 0 0;font-size:14px;font-weight:700;color:var(--soft)}
+@media(max-width:720px){.tl::before{left:7px}.ent{grid-template-columns:minmax(0,1fr);gap:8px;padding-left:30px}.ent::before{left:1px;top:4px}.when{text-align:left;padding-top:0}.nowtag{display:inline-block;margin:0 0 0 8px}}
+</style>
+<section class="page" data-page="study" aria-labelledby="study-h"><div class="wrap inner"><p class="label">Page 3</p><h1 id="study-h">My <em>studies</em></h1><p class="lead">What I studied, and what each step added.</p><p class="langs-h">Languages</p><ul class="langs"><li><b>Vietnamese</b><span>Native</span></li><li><b>German</b><span>C1</span></li><li><b>English</b><span>C1</span></li><li><b>Chinese</b><span>A2</span></li></ul><ol class="tl"><li class="ent"><div class="when">Oct 2022 – Mar 2026</div><article class="ecard"><p class="org">Technische Universität Berlin · Berlin</p><h2>M.Sc. Human Factors</h2><ul><li>Understanding and optimizing the interaction between humans and technology</li><li>Final grade: 1.5</li></ul><div class="elinks"><a class="isle-link" href="#about" data-island="2"><svg class="anc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V21M7 11h10M4.5 14.5c.5 3.8 3.8 6.5 7.5 6.5s7-2.7 7.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> On the map: Island 3 · UX &amp; Data →</a></div></article></li><li class="ent"><div class="when">Oct 2019 – Sep 2022</div><article class="ecard"><p class="org">University of Hamburg · Hamburg</p><h2>B.Sc. Psychology</h2><ul><li>Applied psychology contexts (work and organizational psychology)</li><li>Final grade: 2.0</li></ul><div class="elinks"><a class="isle-link" href="#about" data-island="1"><svg class="anc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V21M7 11h10M4.5 14.5c.5 3.8 3.8 6.5 7.5 6.5s7-2.7 7.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> On the map: Island 2 · Psychology →</a></div></article></li><li class="ent"><div class="when">Oct 2018 – Sep 2019</div><article class="ecard"><p class="org">Kassel</p><h2>Studienkolleg (W-Kurs)</h2><ul><li>One-year university preparation course in Germany, focus on economics and social sciences</li></ul><div class="elinks"><a class="isle-link" href="#about" data-island="0"><svg class="anc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V21M7 11h10M4.5 14.5c.5 3.8 3.8 6.5 7.5 6.5s7-2.7 7.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> On the map: Island 1 · Background →</a></div></article></li><li class="ent"><div class="when"></div><article class="ecard"><p class="org">Hanoi</p><h2>High School Specializing in Foreign Languages</h2><ul><li>Graduated before moving to Germany</li></ul><div class="elinks"><a class="isle-link" href="#about" data-island="0"><svg class="anc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V21M7 11h10M4.5 14.5c.5 3.8 3.8 6.5 7.5 6.5s7-2.7 7.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> On the map: Island 1 · Background →</a></div></article></li></ol></div></section>
+<section class="page" data-page="work" aria-labelledby="work-h"><div class="wrap inner"><p class="label">Page 4</p><h1 id="work-h">Where I've <em>worked</em></h1><p class="lead">Where I've worked so far: from HR and research to data and AI.</p><ol class="tl"><li class="ent"><div class="when">Oct 2026 – present<span class="nowtag">Now</span></div><article class="ecard"><p class="org">Volkswagen AG · Wolfsburg</p><h2>Intern Competitor Analysis</h2><ul><li>Worked on an AI project to automate market intelligence, including building an agent-based data pipeline to collect and analyze competitor and market data</li><li>Process automation in the Microsoft ecosystem (Power Automate, Copilot Studio, GitHub Copilot)</li><li>Supported project planning, stakeholder alignment and employee training</li></ul><div class="elinks"><a class="isle-link" href="#about" data-island="3"><svg class="anc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V21M7 11h10M4.5 14.5c.5 3.8 3.8 6.5 7.5 6.5s7-2.7 7.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> On the map: Island 4 · AI →</a></div></article></li><li class="ent"><div class="when">Jun 2024 – Jan 2026</div><article class="ecard"><p class="org">Joyson Safety Systems · Berlin</p><h2>Working Student Human Machine Interaction</h2><ul><li>Full process of validation studies for safety components in cars</li><li>Developed validation concepts and programmed psychological test procedures (Python, Excel VBA) to systematically assess driving performance in an interdisciplinary team</li><li>Analyzed multimodal study datasets (R, Python)</li><li>Worked with relational databases to analyze cost and license data and prepared reporting data (SQL)</li><li>Used Power Query, created DAX measures and built data models (Power BI)</li><li>Communicated results, recommendations, test reports and presentations</li></ul><div class="elinks"><a class="isle-link" href="#about" data-island="2"><svg class="anc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V21M7 11h10M4.5 14.5c.5 3.8 3.8 6.5 7.5 6.5s7-2.7 7.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> On the map: Island 3 · UX &amp; Data →</a></div></article></li><li class="ent"><div class="when">Mar 2023 – Mar 2024</div><article class="ecard"><p class="org">YOUSE GmbH · Berlin</p><h2>Working Student User Research</h2><ul><li>Development of an automated, AI-supported robotic cell for post-processing</li><li>Designed and conducted user interviews and co-creation workshops with technical users (engineers) to capture workflow requirements and pain points</li><li>Built interactive prototypes in Figma as part of an iterative, user-centered design process</li></ul><div class="elinks"><a class="isle-link" href="#about" data-island="2"><svg class="anc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V21M7 11h10M4.5 14.5c.5 3.8 3.8 6.5 7.5 6.5s7-2.7 7.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> On the map: Island 3 · UX &amp; Data →</a></div></article></li><li class="ent"><div class="when">Aug 2021 – Aug 2022</div><article class="ecard"><p class="org">LetMeShip · Hamburg</p><h2>Working Student Recruiting</h2><ul><li>Responsible for the entire end-to-end recruiting process, including active sourcing</li><li>Applicant management and interview coordination</li><li>Supported HR project management, including the migration of the HR system to Personio</li></ul><div class="elinks"><a class="isle-link" href="#about" data-island="1"><svg class="anc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V21M7 11h10M4.5 14.5c.5 3.8 3.8 6.5 7.5 6.5s7-2.7 7.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> On the map: Island 2 · Psychology →</a></div></article></li><li class="ent"><div class="when">May 2021 – Dec 2021</div><article class="ecard"><p class="org">University of Hamburg · Hamburg</p><h2>Student Assistant</h2><ul><li>Supported projects in work and organizational psychology for Prof. Dr. Nale Lehmann-Willenbrock</li><li>Data processing with Excel and INTERACT</li><li>Editing and proofreading</li></ul><div class="elinks"><a class="isle-link" href="#about" data-island="1"><svg class="anc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V21M7 11h10M4.5 14.5c.5 3.8 3.8 6.5 7.5 6.5s7-2.7 7.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> On the map: Island 2 · Psychology →</a></div></article></li><li class="ent"><div class="when">May 2018 – Jun 2018</div><article class="ecard"><p class="org">BTCI Vietnam · Hanoi</p><h2>HR Intern</h2><ul><li>Supported the administration of a training course</li><li>Recruiting process and staff interviews</li><li>Collected summary evaluations for the official trainers</li><li>Managed information on cooperation contracts</li></ul><div class="elinks"><a class="isle-link" href="#about" data-island="0"><svg class="anc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V21M7 11h10M4.5 14.5c.5 3.8 3.8 6.5 7.5 6.5s7-2.7 7.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> On the map: Island 1 · Background →</a></div></article></li><li class="ent"><div class="when">Mar 2018 – Apr 2018</div><article class="ecard"><p class="org">Bao Viet Holdings · Hanoi</p><h2>Information Management Intern</h2><ul><li>Supported as management administrator of the collaborative platform Facebook@Work</li><li>Managed the agents&#x27; personal information</li><li>Advised agents on using the management system effectively and on helping customers learn more about the insurance products</li></ul><div class="elinks"><a class="isle-link" href="#about" data-island="0"><svg class="anc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V21M7 11h10M4.5 14.5c.5 3.8 3.8 6.5 7.5 6.5s7-2.7 7.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> On the map: Island 1 · Background →</a></div></article></li></ol></div></section>
+<style>
+.case{margin-top:clamp(28px,4vw,48px);background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.case-top{padding:clamp(24px,3.4vw,48px);background:linear-gradient(125deg,var(--stone2),var(--blue2));display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 40px;align-items:end}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.tags li{font-size:13.5px;font-weight:700;padding:4px 12px;border-radius:999px;background:#fff;color:var(--ink)}
+.tags li.wip{background:var(--wine);color:#fff}
+.case h2{font-size:clamp(30px,3.8vw,48px)}.case h2 em{color:var(--wine)}
+.case-top p{margin:12px 0 0;color:var(--soft);max-width:36em}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{background:rgba(255,255,255,.75);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font:500 clamp(24px,2.4vw,32px)/1.1 "Playfair Display",Georgia,serif;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--soft)}
+.case-body{padding:clamp(24px,3.4vw,48px);display:grid;gap:clamp(32px,4vw,52px)}
+.case-body h3{font-size:clamp(23px,2.3vw,30px);margin-bottom:12px}.case-body h3 em{color:var(--blue)}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.qs li{border-top:2px solid var(--ink);padding-top:12px}
+.qs b{display:block;font:italic 500 20px "Playfair Display",Georgia,serif;margin-bottom:4px}
+.qs span{color:var(--soft);font-size:16px}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none;counter-reset:s}
+.pipe li{position:relative;background:var(--stone2);border-radius:16px;padding:16px;font-size:15px;color:var(--soft)}
+.pipe li b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:4px;overflow-wrap:anywhere}
+.pipe li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:13px;margin-bottom:10px}
+.pipe li.src::before{background:var(--wine)}
+.rule{margin:14px 0 0;font-size:16px}.rule b{color:var(--wine)}
+.finds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.find{border:1px solid var(--line);border-radius:18px;padding:18px}
+.find h4{margin:0 0 12px;font:500 18px/1.3 "Playfair Display",Georgia,serif}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.4em;align-items:center;gap:10px;font-size:14.5px;margin:8px 0}
+.bar .t{height:12px;background:var(--stone2);border-radius:6px;overflow:hidden}
+.bar .f{height:100%;border-radius:6px;background:var(--blue)}
+.bar.hi .f{background:var(--wine)}
+.bar .v{text-align:right;font-weight:700;white-space:nowrap}
+.find p{margin:10px 0 0;font-size:14.5px;color:var(--soft)}
+.sugg{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:g}
+.sugg li{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:var(--stone2);font-size:16.5px}
+.sugg li::before{counter-increment:g;content:counter(g,decimal-leading-zero);font:italic 500 24px "Playfair Display",Georgia,serif;color:var(--wine)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,40px)}
+.trace{margin:0;padding:0;list-style:none;font-size:15.5px}
+.trace li{padding:8px 0 8px 22px;border-left:2px dashed var(--blue);position:relative;color:var(--soft)}
+.trace li::before{content:"";position:absolute;left:-6px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.trace li:first-child{color:var(--ink);font-weight:600}.trace li:last-child::before{background:var(--wine)}
+.trace code{font-size:14px;background:var(--stone2);padding:1px 6px;border-radius:6px}
+.lims{margin:0;padding-left:18px;color:var(--soft);font-size:16px}.lims li{margin:4px 0}
+.note{font-size:14px;color:var(--soft);margin:12px 0 0}
+.case-foot{padding:18px clamp(24px,3.4vw,48px);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;font-size:15px;color:var(--soft)}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:20px}
+.more .card{border-style:dashed;background:transparent}
+.more .card h3{font-size:22px}
+.gal-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.gal-tabs button{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14.5px "Source Sans 3",sans-serif;cursor:pointer}
+.gal-tabs button:hover{background:var(--stone2)}
+.gal-tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.gal figure{margin:0}
+.gal img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;border-radius:14px;border:1px solid var(--line);background:#fff}
+.gal figcaption{margin:10px 0 0;font-size:15px;color:var(--soft);max-width:52em}
+.stages{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:18px 0 8px}
+.stages i{display:block;height:100%}
+.stleg{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none;font-size:14.5px;color:var(--soft)}
+.stleg li{display:flex;align-items:center;gap:7px}.stleg li::before{content:"";width:11px;height:11px;border-radius:3px;background:var(--c)}
+.stleg b{color:var(--ink)}
+@media(max-width:900px){.case-top,.two{grid-template-columns:minmax(0,1fr)}.qs,.finds{grid-template-columns:minmax(0,1fr)}.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.pipe,.kpis{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="page" data-page="projects" aria-labelledby="projects-h"><div class="wrap inner"><p class="label">Page 5</p><h1 id="projects-h">Selected <em>projects</em></h1><p class="lead">Projects from university and my own time.</p><ol class="tl"><li class="ent"><div class="when">Sep 2026 – Nov 2026</div><article class="ecard"><p class="tags"><span class="tag">Portfolio project</span></p><p class="org"></p><h2>Teddy World · E-Commerce Sales Analysis</h2><ul><li>Sales performance review of an online teddy bear shop: where sales leak, who comes back, and what to change first</li><li>Cleaned, validated and analyzed three years of e-commerce data (6 tables, 470,000+ website sessions, 1.2 million page views, 32,000+ orders) in a Python notebook (pandas, NumPy, matplotlib, seaborn, plotly)</li><li>Analyses: conversion funnels by device and season, cohort analysis of return rates, Pareto analysis by product and traffic source, Sankey diagrams of customer and marketing journeys</li><li>Built a traceable reporting pipeline: notebook → Excel result tables → linked Excel charts → 42-slide PowerPoint deck, where every number can be traced back to its calculation</li><li>Key findings: mobile brings 31% of visits but only 14% of revenue (3.1% vs 8.5% conversion on desktop); one product page loses most visitors before the cart; 98% of customers buy only once</li><li>Five recommendations, ordered by expected impact and effort, with scenario-based impact estimates to be validated by A/B tests</li></ul><p class="plinks"><a href="https://github.com/An-hardworking/Data_Analysis" target="_blank" rel="noopener">GitHub: An-hardworking/Data_Analysis (notebook, Excel files, deck) ↗</a></p><details class="cs"><summary>Read the full case study</summary><article class="case" id="teddy" style="margin-top:14px" aria-labelledby="teddy-h">
+  <div class="case-top">
+   <div>
+    <ul class="tags"><li class="wip">In final review</li><li>Python</li><li>Excel</li><li>PowerPoint</li></ul>
+    <h2 id="teddy-h">Teddy World: where sales <em>leak</em>, and how to grow them</h2>
+    <p>A sales performance review of an online teddy bear shop, from raw data to a recommendation deck. Three years of e-commerce data (19 Mar 2012 – 19 Mar 2015) are cleaned and analysed in a Python notebook, charted in Excel and presented in a 42-slide PowerPoint deck with five suggestions.</p>
+   </div>
+   <div class="kpis">
+    <div class="kpi"><b>472,871</b><span>website sessions</span></div>
+    <div class="kpi"><b>32,313</b><span>orders</span></div>
+    <div class="kpi"><b>$1.94M</b><span>revenue over 3 years</span></div>
+    <div class="kpi"><b>42</b><span>slides, 5 suggestions</span></div>
+   </div>
+  </div>
+
+  <div class="case-body">
+   <div>
+    <h3>The business <em>question</em></h3>
+    <p style="margin:0 0 16px;color:var(--soft);max-width:44em">Teddy World sells four teddy bears through its own website, and most visitors arrive through paid search ads. Sales grew every year, so the question is not whether the shop works, but:</p>
+    <ul class="qs">
+     <li><b>Where does the shop lose sales?</b><span>On which pages, devices and channels do visitors drop out?</span></li>
+     <li><b>Who comes back?</b><span>Do customers buy a second time?</span></li>
+     <li><b>What should change first?</b><span>Five suggestions, ordered by expected impact and effort.</span></li>
+    </ul>
+   </div>
+
+   <div>
+    <h3>How the work <em>flows</em></h3>
+    <ol class="pipe">
+     <li><b>6 CSV tables</b>Sessions, page views, orders, items, refunds, products</li>
+     <li class="src"><b>Teddy_Bear.ipynb</b>Clean, check and analyse. The single source of truth</li>
+     <li><b>Report_Tables.xlsx</b>One sheet per result table, generated by the notebook</li>
+     <li><b>Report_Charts.xlsx</b>One sheet per slide, native charts on live formulas</li>
+     <li><b>The deck</b>Introduction, findings, suggestions; notes cite every source</li>
+    </ol>
+    <p class="rule"><b>Rule of the pipeline:</b> a number is calculated once, in the notebook, and only passed on after that.</p>
+   </div>
+
+   <div>
+    <h3>Results in one <em>minute</em></h3>
+    <p style="margin:0 0 16px;color:var(--soft);max-width:44em">Orders grew from 3,474 (Mar 2012 – Feb 2013) to 19,023 (Mar 2014 – Feb 2015), with a 58% net margin before ad costs over three years. The leaks:</p>
+    <div class="finds">
+     <div class="find"><h4>Mobile brings visits, not revenue</h4>
+      <div class="bar"><span>Share of visits</span><div class="t"><div class="f" data-w="31"></div></div><span class="v">31%</span></div>
+      <div class="bar hi"><span>Share of revenue</span><div class="t"><div class="f" data-w="14"></div></div><span class="v">14%</span></div>
+      <p>Mobile converts 3.1% of visits, against 8.5% on desktop.</p></div>
+     <div class="find"><h4>Mr. Fuzzy's page loses visitors before the cart</h4>
+      <div class="bar"><span>Other bears</span><div class="t"><div class="f" data-w="54"></div></div><span class="v">54%</span></div>
+      <div class="bar hi"><span>Mr. Fuzzy</span><div class="t"><div class="f" data-w="43"></div></div><span class="v">43%</span></div>
+      <p>Share of product-page visitors who add the bear to the cart.</p></div>
+     <div class="find"><h4>Almost nobody buys twice</h4>
+      <div class="bar hi"><span>Buy only once</span><div class="t"><div class="f" data-w="98"></div></div><span class="v">98%</span></div>
+      <div class="bar"><span>Buy again</span><div class="t"><div class="f" data-w="2"></div></div><span class="v">2%</span></div>
+      <p>And this hasn't improved since 2012.</p></div>
+    </div>
+   </div>
+
+   <div class="two">
+    <div>
+     <h3>Five <em>suggestions</em></h3>
+     <ol class="sugg">
+      <li>Rebuild the mobile shopping journey</li>
+      <li>Spend ad money on the visits and pages that sell</li>
+      <li>Fix the Mr. Fuzzy page and landing pages before the next holiday season</li>
+      <li>Win the second purchase</li>
+      <li>Grow the basket and cut refunds</li>
+     </ol>
+     <p class="note">Impact estimates in the deck are scenarios ("if mobile converted at 5%…"), not forecasts. Every change should be A/B tested first.</p>
+    </div>
+    <div>
+     <h3>Every number is <em>traceable</em></h3>
+     <ul class="trace">
+      <li>"Only 43% of Mr. Fuzzy viewers add it to the cart"</li>
+      <li>Slide footer: <code>7_Funnel_Fuzzy_Only</code></li>
+      <li>Report_Charts.xlsx, sheet <code>S18_Fuzzy_vs_Shop</code></li>
+      <li>Report_Tables.xlsx, sheet <code>7_Funnel_Fuzzy_Only</code></li>
+      <li>Notebook section 7.3: 8,107 cart sessions ÷ 18,960 Mr. Fuzzy page sessions = 42.8%</li>
+     </ul>
+     <h3 style="margin-top:28px">Known <em>limits</em></h3>
+     <ul class="lims">
+      <li>No ad costs, so channels are judged by revenue per visit, not profit.</li>
+      <li>The data ends on 19 Mar 2015, so recent customers had little time to return.</li>
+      <li>A training dataset: some patterns, like perfectly clean click paths, would be unusual in real web data.</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+  <div class="case-foot"><span>Tools: Python (Google Colab: pandas, numpy, matplotlib, seaborn, plotly, openpyxl), Excel, PowerPoint</span><span>Repository and deck: <a href="https://github.com/An-hardworking/Data_Analysis" target="_blank" rel="noopener">An-hardworking/Data_Analysis ↗</a></span></div>
+ </article></details><div class="elinks"><a class="isle-link" href="#about" data-island="2"><svg class="anc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V21M7 11h10M4.5 14.5c.5 3.8 3.8 6.5 7.5 6.5s7-2.7 7.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> On the map: Island 3 · UX &amp; Data →</a></div></article></li><li class="ent"><div class="when">May 2026 – Sep 2026</div><article class="ecard"><p class="tags"><span class="tag">Personal</span></p><p class="org"></p><h2>Olist · Brazilian E-Commerce Analytics (Power BI)</h2><ul><li>Public Olist marketplace data: 99,092 orders, 95,774 customers and ~13.5M BRL revenue (Jan 2017 – Aug 2018)</li><li>Data cleaning with Power Query; star-schema model (4 fact tables, 5 dimension tables including a DAX date table)</li><li>70+ DAX measures: time intelligence (MoM/YoY with dynamic arrows), RFM customer segmentation, delivery time by stage</li><li>5-page interactive report: Overview, Customer, Freight, Logistics, Review</li><li>Key findings: revenue up 137% year on year; 97% of customers buy only once; late orders average 2.27 stars against 4.29 on time, while freight cost has almost no effect on ratings (r ≈ −0.03)</li><li>Three recommendations: prioritize delivery speed over cheaper shipping, launch a loyalty program, monitor late seller handoffs</li></ul><p class="plinks"><a href="https://github.com/An-hardworking/PowerBI" target="_blank" rel="noopener">GitHub: An-hardworking/PowerBI ↗</a></p><details class="cs"><summary>Read the full case study</summary><article class="case" id="olist" style="margin-top:14px" aria-labelledby="olist-h">
+  <div class="case-top">
+   <div>
+    <ul class="tags"><li>Power BI</li><li>Power Query</li><li>DAX</li><li>Public Kaggle data</li></ul>
+    <h2 id="olist-h">Olist: what drives <em>growth</em>, and what holds ratings back</h2>
+    <p>An analysis of Olist, a large Brazilian e-commerce marketplace, from nine raw CSV files to a 5-page interactive Power BI report. It covers 20 months of orders (Jan 2017 – Aug 2018): revenue growth, customer loyalty, freight costs, delivery performance and customer reviews.</p>
+   </div>
+   <div class="kpis">
+    <div class="kpi"><b>99,092</b><span>orders</span></div>
+    <div class="kpi"><b>95,774</b><span>customers</span></div>
+    <div class="kpi"><b>13.5M</b><span>BRL revenue</span></div>
+    <div class="kpi"><b>4.1 / 5</b><span>average rating</span></div>
+   </div>
+  </div>
+
+  <div class="case-body">
+   <div>
+    <h3>The business <em>questions</em></h3>
+    <ul class="qs">
+     <li><b>How fast does it grow?</b><span>Revenue, orders and customers month over month and year over year.</span></li>
+     <li><b>What and how do people buy?</b><span>Best-selling product groups, time of day, payment methods.</span></li>
+     <li><b>Do customers come back?</b><span>Which RFM segments bring the most revenue?</span></li>
+     <li><b>What does shipping cost?</b><span>Freight as a share of order value, and whether it hurts reviews.</span></li>
+     <li><b>Where is delivery slow?</b><span>Time per stage, and why some orders never arrive.</span></li>
+     <li><b>What drives ratings?</b><span>How delivery time affects the review score.</span></li>
+    </ul>
+   </div>
+
+   <div>
+    <h3>How the work <em>flows</em></h3>
+    <ol class="pipe">
+     <li><b>9 CSV files</b>Orders, items, payments, reviews, customers, products, sellers, geolocation, category names</li>
+     <li class="src"><b>Power Query</b>Types, renaming, filter to Jan 2017 – Aug 2018, duplicates removed, blank categories filled</li>
+     <li><b>Star schema</b>4 fact tables, 5 dimension tables, a DAX date table, 71 categories grouped into 18</li>
+     <li><b>70+ DAX measures</b>MoM/YoY with dynamic arrows, RFM scores, delivery time per stage</li>
+     <li><b>5-page report</b>Page navigator, Year and City slicers on every page</li>
+    </ol>
+   </div>
+
+   <div>
+    <h3>Results in one <em>minute</em></h3>
+    <div class="finds">
+     <div class="find"><h4>Revenue more than doubled</h4>
+      <div class="bar"><span>Jan–Aug 2017</span><div class="t"><div class="f" data-w="42"></div></div><span class="v">3.11M</span></div>
+      <div class="bar hi"><span>Jan–Aug 2018</span><div class="t"><div class="f" data-w="100"></div></div><span class="v">7.37M</span></div>
+      <p>+137% revenue and +135% orders (BRL). Peak month: November 2017 (Black Friday) with 7,544 orders.</p></div>
+     <div class="find"><h4>Late delivery nearly halves the rating</h4>
+      <div class="bar"><span>On time</span><div class="t"><div class="f" data-w="86"></div></div><span class="v">4.29</span></div>
+      <div class="bar hi"><span>Late</span><div class="t"><div class="f" data-w="45"></div></div><span class="v">2.27</span></div>
+      <p>Average review score out of 5. Freight cost has almost no effect on ratings (r ≈ −0.03).</p></div>
+     <div class="find"><h4>Almost nobody buys twice</h4>
+      <div class="bar hi"><span>Buy only once</span><div class="t"><div class="f" data-w="97"></div></div><span class="v">97%</span></div>
+      <div class="bar"><span>Buy again</span><div class="t"><div class="f" data-w="3"></div></div><span class="v">3%</span></div>
+      <p>1.03 orders per customer on average. Retention is the marketplace's biggest weakness.</p></div>
+    </div>
+    <h4 style="margin:26px 0 0;font:500 18px/1.3 'Playfair Display',Georgia,serif">Where the 12.5 delivery days go</h4>
+    <div class="stages" role="img" aria-label="Approval 0.5 days, seller handoff 2.7 days, carrier transit 9.3 days"><i style="width:4%;background:var(--stone)"></i><i style="width:21.6%;background:var(--blue)"></i><i style="width:74.4%;background:var(--wine)"></i></div>
+    <ul class="stleg"><li style="--c:var(--stone)">Approval <b>0.5 days</b></li><li style="--c:var(--blue)">Seller handoff <b>2.7 days</b></li><li style="--c:var(--wine)">Carrier transit <b>9.3 days (74%)</b></li></ul>
+    <p class="note">Fastest in São Paulo (8.7 days), slowest in the North and Northeast, such as Alagoas (24.5 days). 97.1% of orders were delivered; the main reasons for the rest were shipping delays (38%), unavailable sellers (21%) and customer cancellations (20%).</p>
+   </div>
+
+   <div class="gal">
+    <h3>The <em>report</em></h3>
+    <div class="gal-tabs">
+     <button type="button" aria-pressed="true" data-src="olist-overview.webp" data-alt="Overview page: KPI cards for revenue, orders, average order value and customers, revenue by month, orders by category and a year-quarter-month matrix" data-cap="Overview: KPI cards with month-over-month change, revenue against the same period last year, orders by product group, and a Year → Quarter → Month matrix.">Overview</button>
+     <button type="button" aria-pressed="false" data-src="olist-customer.webp" data-alt="Customer page: customers over time, payment method donut, customer map, orders per hour and a treemap of revenue by RFM segment" data-cap="Customer: customers over time, payment methods (75% credit card), customer map, orders by hour of day, and revenue by RFM segment.">Customer</button>
+     <button type="button" aria-pressed="false" data-src="olist-freight.webp" data-alt="Freight page: freight cost ratio by category group, freight against review score, and freight value against order weight" data-cap="Freight: freight is 21% of what customers pay per item and rises with order weight (r = 0.64), but barely moves review scores.">Freight</button>
+     <button type="button" aria-pressed="false" data-src="olist-logistics.webp" data-alt="Logistics page: 12.5 days average delivery split by stage, undelivered orders by reason, and review score by delivery days" data-cap="Logistics: delivery time by stage, delivered and cancellation rates, reasons for undelivered orders, and review score by delivery time.">Logistics</button>
+     <button type="button" aria-pressed="false" data-src="olist-review.webp" data-alt="Review page: average rating 4.1, rating by month, reviews by star rating and rating by category" data-cap="Review: average rating, star distribution (58% five stars, 11% one star), rating by month and by product group, and days from delivery to review.">Review</button>
+     <button type="button" aria-pressed="false" data-src="olist-data-model.webp" data-alt="Power BI data model: orders, order items, payments and reviews linked to customers, products, sellers, geolocation, the date table and RFM tables" data-cap="Data model: a star schema with orders, order items, payments and reviews as fact tables, plus customers, products, sellers, geolocation, a date table and the RFM tables.">Data model</button>
+    </div>
+    <figure><img src="olist-overview.webp" width="1176" height="661" loading="lazy" alt="Overview page: KPI cards for revenue, orders, average order value and customers, revenue by month, orders by category and a year-quarter-month matrix"><figcaption>Overview: KPI cards with month-over-month change, revenue against the same period last year, orders by product group, and a Year → Quarter → Month matrix.</figcaption></figure>
+   </div>
+
+   <div class="two">
+    <div>
+     <h3>Three <em>recommendations</em></h3>
+     <ol class="sugg">
+      <li>Put delivery speed before cheaper shipping: work with carriers or open fulfilment hubs in the North and Northeast</li>
+      <li>Launch a loyalty program: a second-purchase discount or win-back emails</li>
+      <li>Monitor sellers: targets for late handoffs (now 5.9%) and stock-outs, which cause one in five undelivered orders</li>
+     </ol>
+    </div>
+    <div>
+     <h3>Known <em>limits</em></h3>
+     <ul class="lims">
+      <li>Revenue counts item prices only, without freight (seller GMV).</li>
+      <li>Since almost everyone buys once, the F score barely separates customers, so the Champions and Loyal segments are nearly empty. A segmentation on R and M may work better.</li>
+      <li>Next steps could be text analysis of the Portuguese review comments, revenue forecasting and seller performance.</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+  <div class="case-foot"><span>Tools: Power BI Desktop (Power Query, DAX), Azure Maps</span><span>Data: <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Olist dataset on Kaggle ↗</a></span><span>Repository: <a href="https://github.com/An-hardworking/PowerBI" target="_blank" rel="noopener">An-hardworking/PowerBI ↗</a></span></div>
+ </article></details><div class="elinks"><a class="isle-link" href="#about" data-island="2"><svg class="anc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V21M7 11h10M4.5 14.5c.5 3.8 3.8 6.5 7.5 6.5s7-2.7 7.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> On the map: Island 3 · UX &amp; Data →</a></div></article></li><li class="ent"><div class="when">May 2024 – May 2025</div><article class="ecard"><p class="tags"><span class="tag uni">University</span></p><p class="org"></p><h2>Master&#x27;s Thesis · Trust in Automation in VR</h2><ul><li>Explaining divergences in trust and dependence behavior in human-automation interaction (TU Berlin, Institute of Psychology and Ergonomics; supervised by Prof. Dr. Linda Onnasch and Steffen Hösterey)</li><li>Designed and conducted an experimental study in a VR environment (VIRTRAS paradigm) with 80 participants</li><li>Tested individual differences (AICP, PTT, TSE), automation reliability and exposure as predictors of trust and dependence, in a reproducible R pipeline: data cleaning, questionnaire processing, eight hypothesis models and descriptive plots</li><li>Key finding: system reliability and exposure duration had asymmetric effects. Trust recalibrates early and stabilizes; reliance behavior develops incrementally with experience.</li></ul><p class="plinks"><a href="https://github.com/An-hardworking/Masterarbeit" target="_blank" rel="noopener">GitHub: An-hardworking/Masterarbeit (R code and thesis PDF) ↗</a></p><div class="elinks"><a class="isle-link" href="#about" data-island="2"><svg class="anc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V21M7 11h10M4.5 14.5c.5 3.8 3.8 6.5 7.5 6.5s7-2.7 7.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> On the map: Island 3 · UX &amp; Data →</a></div></article></li><li class="ent"><div class="when">Oct 2024 – Apr 2025</div><article class="ecard"><p class="tags"><span class="tag uni">University</span></p><p class="org"></p><h2>Machine Learning · Predicting Cardiovascular Disease</h2><ul><li>Course project (ML for Aging &amp; Longevity): predicting cardiovascular disease from ~70,000 patient records with 11 clinical and lifestyle features</li><li>Analyzed missing-data patterns and used multiple imputation (miceforest, IterativeImputer); cleaned implausible weight and blood-pressure values</li><li>Trained, tuned and compared Logistic Regression, Naive Bayes and Random Forest on accuracy, recall, generalization gap, interpretability, robustness and computational cost (scikit-learn)</li><li>Random Forest chosen as the final model (accuracy 0.71+); it needs only systolic blood pressure and cholesterol as key inputs</li><li>Fairness analysis: gender and lifestyle imbalance in the data, and what it means for underrepresented groups</li></ul><p class="plinks"><a href="https://github.com/An-hardworking/data_science" target="_blank" rel="noopener">GitHub: An-hardworking/data_science ↗</a></p><div class="elinks"><a class="isle-link" href="#about" data-island="2"><svg class="anc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V21M7 11h10M4.5 14.5c.5 3.8 3.8 6.5 7.5 6.5s7-2.7 7.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> On the map: Island 3 · UX &amp; Data →</a></div></article></li><li class="ent"><div class="when">Oct 2023 – Apr 2024</div><article class="ecard"><p class="tags"><span class="tag uni">University</span></p><p class="org"></p><h2>UI Evaluation of the ProKI Interface</h2><ul><li>Planned and conducted a heuristic evaluation study</li><li>Prepared and conducted user interviews with realistic use cases</li><li>Applied user-centered methods (personas, experience flow, heuristic evaluation, cognitive walkthroughs, card sorting) to identify weaknesses and usability problems</li><li>Prototyped in Figma based on interview results and identified improvements</li></ul><p class="plinks"><a href="https://www.canva.com/design/DAGvxeztdo0/O6BmAko3KIMxmhPN_0c9vQ/edit" target="_blank" rel="noopener">Presentation (in German, Canva) ↗</a></p><div class="elinks"><a class="isle-link" href="#about" data-island="2"><svg class="anc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V21M7 11h10M4.5 14.5c.5 3.8 3.8 6.5 7.5 6.5s7-2.7 7.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> On the map: Island 3 · UX &amp; Data →</a></div></article></li></ol></div></section>
+<section class="page" data-page="future" aria-labelledby="future-h"><div class="wrap inner"><p class="label">Page 6</p><h1 id="future-h">Future <em>plans</em></h1><p class="lead">Where I'd like to go next.</p><div class="soon"><b>Coming soon</b><p style="margin:0">This page is being written.</p><a href="#about">← Back to the map</a></div></div></section>
+
+<footer id="foot" hidden>
+ <div class="wrap">
+  <div class="fnote"><h2>Thi An <em>Nguyen</em> Phan</h2><p>Human Factors · Data Analysis · AI Adoption</p><p><a href="#home">← Back to Home</a></p></div>
+  <div class="contact" data-contact></div>
+ </div>
+</footer>
+
+<template id="contactTpl">
+ <h2>Contact me</h2>
+ <div class="mailrow"><a class="mail" href="mailto:pta.nguyen.hanoi@gmail.com">pta.nguyen.hanoi@gmail.com</a><button class="copy" type="button" aria-label="Copy email address" title="Copy email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div>
+ <div class="status" role="status" aria-live="polite"></div>
+ <div class="clinks">
+  <a href="https://www.linkedin.com/in/phan-an-hf/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg>LinkedIn</a>
+  <a href="https://github.com/An-hardworking" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+ </div>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@14.13.0/dist/motion.js"></script>
+<script>
+{
+const EMAIL="pta.nguyen.hanoi@gmail.com";
+const PAGES=["home","about","study","work","projects","future"];
+const M=window.Motion;
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const go=!!(M&&!calm);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- island stories (full details) and decisions ---------- */
+const DEC=[
+ {k:"Crossing 1 → 2",t:"Why psychology, and why Germany?",q:"I was always curious about what drives people. I grew up watching Criminal Minds, and psychology slowly grew on me. Germany has a strong tradition in empirical psychology, so studying there felt right.",from:0,to:1},
+ {k:"Crossing 2 → 3",t:"Why Human Factors?",q:"HR was fun, but it relies mostly on communication and soft skills. I wanted something more solid to base decisions on. Human Factors is the perfect mix of psychology and engineering.",from:1,to:2},
+ {k:"Inside island 3",t:"From why to the whole picture",q:"Qualitative research explains the why for a few people. Those details only help once you see the whole picture, and that comes from data.",from:2,to:2},
+ {k:"Crossing 3 → 4",t:"Why AI?",q:"After a gap year with family in Vietnam, a trip to China and starting Chinese, someone from Volkswagen contacted me about this role. It was the chance to see AI as a whole system (agents, connectors, skills), not just a chatbot. And it links back to my thesis: people trust a system early, but really relying on it takes time.",from:2,to:3}
+];
+const ISL=[
+ {k:"Island 1",t:"Background",m:"Hanoi & Kassel · 2018–2019",body:`<ul><li><b>High school</b> specializing in foreign languages, Hanoi</li><li><b>Information Management Intern</b>, Bao Viet Holdings (Mar–Apr 2018)</li><li><b>HR Intern</b>, BTCI Vietnam (May–Jun 2018)</li><li><b>Studienkolleg Kassel</b>, W-Kurs: economics and social sciences (Oct 2018–Sep 2019)</li></ul>`,acts:[["#study","Open Study →"]],out:0},
+ {k:"Island 2",t:"Psychology",m:"Hamburg · 2019–2022",body:`<ul><li><b>B.Sc. Psychology</b>, University of Hamburg (focus: work and organizational psychology)</li><li><b>Student Assistant</b>, Work &amp; Organizational Psychology (2021)</li><li><b>Working Student Recruiting</b>, LetMeShip (2021–2022)</li></ul>`,acts:[["#study","Open Study →"]],in:0,out:1},
+ {k:"Island 3",t:"UX &amp; Data",m:"Berlin · 2022–2026",body:`<p style="margin:0 0 4px"><b>Base:</b> M.Sc. Human Factors, TU Berlin</p><div class="duo"><div><h4>Qualitative (UX)</h4><ul><li>User Research, YOUSE GmbH</li><li>UI evaluation of the ProKI interface (university project)</li></ul></div><div><h4>Quantitative (Data)</h4><ul><li>Human Machine Interaction, Joyson Safety Systems</li><li>Master's thesis "Trust in Automation in VR" (n=80)</li><li>ML project on cardiovascular disease</li><li>Olist Power BI project</li><li>Teddy World e-commerce sales analysis</li></ul></div></div>`,acts:[["#work","Open Work →"],["#projects","See Projects →"]],in:1,inner:2,out:3},
+ {k:"Island 4 · You are here",t:"AI",m:"Wolfsburg · since Oct 2026",body:`<ul><li><b>Intern Competitor Analysis</b>, Volkswagen AG</li><li><b>AI project</b> automating market intelligence with an agent-based data pipeline</li><li><b>Tools:</b> Power Automate, Copilot Studio, GitHub Copilot</li></ul>`,acts:[["#work","Open Work →"]],in:3},
+];
+const HOB=[["Chinese","(A2)"],["Travel",""],["AI and automation",""]];
+const found=new Set();let justFound=-1;
+const esc=s=>s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const nb=s=>s.replace(/ (\S+)$/," $1");
+const quote=(d,label)=>`<div class="q"><small>${label||DEC[d].k}: ${esc(DEC[d].t)}</small><blockquote>“${esc(nb(DEC[d].q))}”</blockquote></div>`;
+/* one sequence for prev/next: island, crossing, island ... */
+const SEQ=[["i",0],["d",0],["i",1],["d",1],["i",2],["d",2],["d",3],["i",3]];
+let cur=-1;
+const split=$("#split"),panel=$("#panel"),pbody=$("#pbody");
+const render=()=>{
+ const[type,i]=cur===-2?["h",0]:SEQ[cur];let h="";
+ if(type==="h"){
+  h=`<p class="k">Easter egg · ${found.size} of 3 found</p><h2>My <em>hobbies</em></h2><p class="pm">Off the main route</p><ul class="hob">${HOB.map(([a,b],j)=>found.has(j)?`<li><b>${a}</b> ${b}${j===justFound?'<span class="new">Just found</span>':""}</li>`:`<li class="hide">Still hiding in the sea…</li>`).join("")}</ul>`+
+   (found.size<3?`<div class="pacts"><button class="btn ghost" id="reveal">Reveal all</button></div>`:"");
+ }else if(type==="i"){const I=ISL[i];
+  h=`<p class="k">${I.k}</p><h2>${I.t}</h2><p class="pm">${I.m}</p>${I.body}`;
+  if(I.in!==undefined)h+=quote(I.in,"How I got here");
+  if(I.inner!==undefined)h+=quote(I.inner,"Inner path");
+  h+=`<div class="pacts">${I.acts.map(([href,txt],j)=>`<a class="btn${j?" ghost":""}" href="${href}">${txt}</a>`).join("")}${I.out!==undefined?`<button class="btn ghost" data-jump="${SEQ.findIndex(s=>s[0]==="d"&&s[1]===I.out)}">Why I moved on →</button>`:""}</div>`;
+ }else{const D=DEC[i];
+  h=`<p class="k">${D.k}</p><h2>${esc(D.t).replace(/(\S+)\?$/,"<em>$1?</em>")}</h2><p class="pm">A decision on the route</p><blockquote style="margin:0;font:400 clamp(19px,1.7vw,23px)/1.55 'Playfair Display',Georgia,serif">“${esc(nb(D.q))}”</blockquote>`+
+   `<div class="pacts"><button class="btn ghost" data-jump="${SEQ.findIndex(s=>s[0]==="i"&&s[1]===D.from)}">← ${ISL[D.from].t}</button>${D.to!==D.from?`<button class="btn" data-jump="${SEQ.findIndex(s=>s[0]==="i"&&s[1]===D.to)}">${ISL[D.to].t} →</button>`:""}</div>`;
+ }
+ pbody.innerHTML=h;
+ const rv=pbody.querySelector("#reveal");if(rv)rv.addEventListener("click",()=>{HOB.forEach((_,j)=>{found.add(j);$(`.egg[data-h="${j}"]`).classList.add("found")});justFound=-1;render()});
+ pbody.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>openAt(+b.dataset.jump)));
+ $$(".isl").forEach(e=>e.classList.toggle("sel",type==="i"&&+e.dataset.i===i));
+ $$(".whyb").forEach(e=>e.classList.toggle("sel",type==="d"&&+e.dataset.d===i));
+ $("#prev").disabled=cur<=0;$("#next").disabled=cur<0||cur===SEQ.length-1;
+ pbody.parentElement.scrollTop=0;
+ if(go)M.animate("#pbody>*",{opacity:[0,1],y:[12,0]},{delay:M.stagger(.04),duration:.35,ease:"easeOut"});
+};
+let lastFocus=null;
+const openAt=k=>{
+ if(!split.classList.contains("open"))lastFocus=document.activeElement;
+ cur=k;split.classList.add("open");panel.setAttribute("aria-hidden","false");render();
+ pbody.focus({preventScroll:true});
+};
+const closeP=()=>{split.classList.remove("open");panel.setAttribute("aria-hidden","true");cur=-1;
+ $$(".isl,.whyb").forEach(e=>e.classList.remove("sel"));if(lastFocus)lastFocus.focus({preventScroll:true})};
+$$(".isl").forEach(e=>e.querySelector(".det").addEventListener("click",()=>openAt(SEQ.findIndex(s=>s[0]==="i"&&s[1]===+e.dataset.i))));
+$$(".whyb").forEach(b=>b.addEventListener("click",ev=>{ev.stopPropagation();openAt(SEQ.findIndex(s=>s[0]==="d"&&s[1]===+b.dataset.d))}));
+$$(".egg").forEach(e=>e.addEventListener("click",()=>{const j=+e.dataset.h;justFound=found.has(j)?-1:j;found.add(j);e.classList.add("found");e.setAttribute("aria-label","Hobby found: "+HOB[j][0]);openAt(-2);
+ if(go)M.animate(e.querySelector("svg"),{rotate:[0,-12,10,0],scale:[1,1.3,1]},{duration:.6})}));
+$("#prev").addEventListener("click",()=>cur>0&&openAt(cur-1));
+$("#next").addEventListener("click",()=>cur<SEQ.length-1&&openAt(cur+1));
+$("#close").addEventListener("click",closeP);$("#scrim").addEventListener("click",closeP);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&split.classList.contains("open"))closeP()});
+
+/* sea route through islands 1 to 4, and a boat that sails it as you scroll */
+const map=$("#map"),svg=$("#route"),boat=$("#boat");
+const drawRoute=()=>{
+ if(!map.offsetParent)return;
+ const r=map.getBoundingClientRect(),W=r.width,H=r.height;
+ const P=[...map.querySelectorAll(":scope>.isl")].map(e=>{const b=e.getBoundingClientRect(),L=b.left-r.left,R=b.right-r.left,T=b.top-r.top,B=b.bottom-r.top,right=e.dataset.lane==="right";
+  return{x:Math.round(right?(R+W)/2:L/2),dock:Math.round(right?R+16:L-16),cy:Math.round((T+B)/2),t:Math.round(T+18),b:Math.round(B-18)}});
+ const f=P[0],l=P[P.length-1];
+ /* leave island 1 from its harbour, sail the lanes, and dock at island 4 */
+ let d=`M${f.dock} ${f.cy} Q${f.x} ${f.cy} ${f.x} ${f.cy+34} L${f.x} ${f.b}`;
+ for(let i=1;i<P.length;i++){const a=P[i-1],c=P[i],m=Math.round((a.b+c.t)/2);d+=` C${a.x} ${m} ${c.x} ${m} ${c.x} ${c.t}`;if(i<P.length-1)d+=` L${c.x} ${c.b}`}
+ d+=` L${l.x} ${l.cy-34} Q${l.x} ${l.cy} ${l.dock} ${l.cy}`;
+ const cont=`M${l.x} ${l.cy+34} L${l.x} ${H-6}`;
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ svg.innerHTML=`<defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="${l.cy}" x2="0" y2="${H}"><stop offset="0" stop-color="var(--ink)" stop-opacity=".6"/><stop offset="1" stop-color="var(--ink)" stop-opacity="0"/></linearGradient></defs>`+
+  `<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="2 9" stroke-linecap="round" opacity=".6"/>`+
+  `<path d="${cont}" fill="none" stroke="url(#fade)" stroke-width="1.8" stroke-dasharray="2 9" stroke-linecap="round"/>`+
+  [f,l].map(q=>`<circle cx="${q.dock}" cy="${q.cy}" r="5" fill="var(--wine)"/>`).join("");
+ boat.style.offsetPath=`path("${d}")`;boat.style.offsetAnchor="50% 85%";
+ const tbc=$("#tbc");if(tbc){tbc.style.left=Math.round(l.x+14)+"px"}
+};
+const ro=new ResizeObserver(drawRoute);ro.observe(map);
+let boatAnim=null;
+
+/* report gallery tabs */
+$$(".gal").forEach(g=>{const img=g.querySelector("img"),cap=g.querySelector("figcaption"),tabs=[...g.querySelectorAll(".gal-tabs button")];
+ tabs.forEach(t=>t.addEventListener("click",()=>{tabs.forEach(x=>x.setAttribute("aria-pressed",String(x===t)));img.src=t.dataset.src;img.alt=t.dataset.alt;cap.textContent=t.dataset.cap;
+  if(go)M.animate(img,{opacity:[.3,1]},{duration:.3})}))});
+
+/* bar widths from data (also without animation) */
+$$(".bar .f").forEach(f=>f.style.width=f.dataset.w+"%");
+
+/* contact block, from one template */
+$$("[data-contact]").forEach(box=>{
+ box.append($("#contactTpl").content.cloneNode(true));
+ const st=box.querySelector(".status"),b=box.querySelector(".copy");let t=null;
+ b.addEventListener("click",async()=>{
+  clearTimeout(t);
+  try{await navigator.clipboard.writeText(EMAIL);st.textContent="Email copied.";b.classList.add("done");
+   t=setTimeout(()=>{b.classList.remove("done");st.textContent=""},2200);
+  }catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector(".mail"));const s=getSelection();s.removeAllRanges();s.addRange(r);
+   st.textContent="Copying was blocked here. The address is selected: press Ctrl+C or ⌘C."}
+  if(go)M.animate(b,{scale:[.85,1]},{type:"spring",bounce:.5,duration:.4});
+ });
+});
+
+/* no single word alone on the last line */
+$$("p, li").forEach(el=>{
+ const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let last=null;while(w.nextNode())if(w.currentNode.nodeValue.trim())last=w.currentNode;
+ if(last)last.nodeValue=last.nodeValue.replace(/ (\S+\s*)$/," $1");
+});
+
+/* page enter animations */
+let loops=false,pinLoop=false;
+const enter=p=>{
+ if(!go)return;
+ const {animate,stagger,inView,scroll}=M;
+ if(p==="home"){
+  animate(".spec li",{opacity:[0,1],x:[-30,0]},{delay:stagger(.12),duration:.6,ease:"easeOut"});
+  animate(".welcome",{opacity:[0,1],y:[24,0]},{duration:.8,ease:"easeOut"});
+  animate(".stage .me",{opacity:[0,1],y:[60,0]},{duration:1,ease:"easeOut",delay:.2});
+  animate(".stage .orbit",{strokeDashoffset:[1,0]},{duration:1.6,ease:"easeInOut",delay:.4});
+  animate(".stage .name",{opacity:[0,1]},{duration:1,delay:.9});
+  animate(".intro,.nav a,.home .contact",{opacity:[0,1],y:[18,0]},{delay:stagger(.07,{startDelay:.3}),duration:.5});
+  if(!loops){loops=true;
+   animate(".spk",{opacity:[.2,1,.2],scale:[.8,1.15,.8]},{duration:3,repeat:Infinity,delay:stagger(.6),ease:"easeInOut"});
+   /* the dot follows the orbit ring: in front of the portrait on the near half, behind it on the far half */
+   const sb=$(".sat-back"),sf=$(".sat-front");let t0=null;
+   const orbit=ts=>{if(t0===null)t0=ts;const a=(ts-t0)/14000*2*Math.PI+Math.PI/2,x=(300+282*Math.cos(a)).toFixed(1),y=(545+78*Math.sin(a)).toFixed(1),near=Math.sin(a)>=0;
+    for(const c of [sb,sf]){c.setAttribute("cx",x);c.setAttribute("cy",y)}sf.style.opacity=near?1:0;sb.style.opacity=near?0:1;requestAnimationFrame(orbit)};
+   requestAnimationFrame(orbit);}
+  return;
+ }
+ animate(`[data-page=${p}] .inner>*:not(.split)`,{opacity:[0,1],y:[20,0]},{delay:stagger(.07),duration:.5,ease:"easeOut"});
+ if(p==="projects"){
+  $$("#teddy .f").forEach(f=>f.style.width="0%");
+  inView("#teddy .finds",()=>{$$("#teddy .f").forEach((f,i)=>animate(f,{width:["0%",f.dataset.w+"%"]},{duration:.9,delay:i*.08,ease:"easeOut"}))},{amount:.3});
+ }
+ if(p==="about"){
+  animate("#map>.isl,#map>.why .whyb",{opacity:[0,1],y:[26,0],scale:[.97,1]},{delay:stagger(.08,{startDelay:.2}),type:"spring",bounce:.25,duration:.7});
+  if(!boatAnim){boatAnim=animate(boat,{offsetDistance:["0%","100%"]},{ease:"linear"});boatAnim.pause();
+   scroll(p=>{boatAnim.time=p*boatAnim.duration},{target:map,offset:["start 70%","end 60%"]});
+   animate(".i4 .here i",{scale:[1,1.7,1],opacity:[1,.4,1]},{duration:1.6,repeat:Infinity,ease:"easeInOut"});
+   animate(".egg",{y:[0,-6,0],x:[0,4,0]},{duration:3.2,repeat:Infinity,delay:stagger(.8),ease:"easeInOut"});}
+ }
+};
+
+/* "On the map" links: open that island beside the map */
+let pendingIsland=null;
+document.addEventListener("click",e=>{const a=e.target.closest("[data-island]");if(a)pendingIsland=+a.dataset.island});
+/* hash routing */
+const show=()=>{
+ if(split.classList.contains("open"))closeP();
+ const p=PAGES.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+ $$(".page").forEach(s=>s.classList.toggle("on",s.dataset.page===p));
+ $("#top").hidden=p==="home";$("#foot").hidden=p==="home";
+ $$(".links a").forEach(a=>{if(a.getAttribute("href")==="#"+p)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ document.title=p==="home"?"An Phan Portfolio":$(`[data-page=${p}] h1`).textContent+" · An Phan";
+ window.scrollTo(0,0);
+ requestAnimationFrame(()=>{drawRoute();enter(p);
+  if(p==="about"&&pendingIsland!==null){const k=pendingIsland;pendingIsland=null;
+   setTimeout(()=>{const el=$(`.isl[data-i="${k}"]`);el.scrollIntoView({behavior:calm?"auto":"smooth",block:"center"});openAt(SEQ.findIndex(q=>q[0]==="i"&&q[1]===k))},350)}});
+};
+addEventListener("hashchange",show);
+show();
+}
+</script>
+</body>
+</html>
